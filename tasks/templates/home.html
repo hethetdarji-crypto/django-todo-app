@@ -1,0 +1,87 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="{% static 'tasks/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My To-Do App</h1>
+            <p>Welcome, {{ request.user.username }} 👋</p>
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </header>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h3>Total Tasks</h3>
+                <h2>{{ total_tasks }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Completed</h3>
+                <h2>{{ completed_tasks }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending</h3>
+                <h2>{{ pending_tasks }}</h2>
+            </div>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="Enter your task..." required>
+            <button type="submit">+ Add Task</button>
+        </form>
+
+        <h2>My Tasks</h2>
+
+        {% for task in tasks %}
+            <div class="task">
+
+                <p>
+                    <strong>{{ task.title }}</strong>
+
+                    {% if task.completed %}
+                        <span>✅ Completed</span>
+                    {% else %}
+                        <span>⏳ Pending</span>
+                    {% endif %}
+                </p>
+
+                <div class="task-actions">
+
+                    {% if not task.completed %}
+                        <form method="POST" action="{% url 'complete_task' task.id %}">
+                            {% csrf_token %}
+                            <button type="submit">Complete</button>
+                        </form>
+                    {% endif %}
+
+                    <a href="{% url 'edit_task' task.id %}">
+                        <button type="button">Edit</button>
+                    </a>
+
+                    <form method="POST" action="{% url 'delete_task' task.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+
+                </div>
+            </div>
+
+        {% empty %}
+            <p>No tasks available. Add your first task!</p>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>
