@@ -30,6 +30,12 @@
             color: #1e293b;
         }
 
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
         input {
             width: 100%;
             padding: 10px;
@@ -47,7 +53,7 @@
             border: none;
             border-radius: 6px;
             cursor: pointer;
-            margin-top: 12px;
+            margin-top: 18px;
         }
 
         button:hover {
@@ -62,6 +68,11 @@
             color: #2563eb;
             text-decoration: none;
         }
+
+        .errorlist {
+            color: red;
+            font-size: 13px;
+        }
     </style>
 </head>
 
@@ -74,7 +85,19 @@
         <form method="POST">
             {% csrf_token %}
 
-            {{ form.as_p }}
+            {{ form.non_field_errors }}
+
+            <label>Username</label>
+            {{ form.username }}
+            {{ form.username.errors }}
+
+            <label>Password</label>
+            {{ form.password1 }}
+            {{ form.password1.errors }}
+
+            <label>Confirm Password</label>
+            {{ form.password2 }}
+            {{ form.password2.errors }}
 
             <button type="submit">Sign Up</button>
         </form>
